@@ -12,7 +12,7 @@ const prefixes =
 `
 
 function dbtName(docName, dbt) {
-    return `${docName}_${metadata.objectName(dbt.namespace)}`
+    return `${docName}_DBT${metadata.objectName(dbt.namespace)}`
 }
 
 function docName(doc) {
@@ -27,9 +27,25 @@ function fieldName(dbt, field) {
     return `${metadata.objectName(dbt.namespace)}_${field}`
 }
 
+function turtleLiteral(value) {
+    if (value == null) {
+        return '';
+    }
+
+    const escaped = String(value)
+        .replace(/\\/g, "\\\\")
+        .replace(/"/g, '\\"')
+        .replace(/\r\n/g, "\\n")
+        .replace(/\r/g, "\\n")
+        .replace(/\n/g, "\\n")
+        .replace(/\t/g, "\\t");
+
+    return `${escaped}`;
+}
+
 function fieldDocumentation(column) {
     if (column.DocumentationInfo && column.DocumentationInfo.content)
-        return column.DocumentationInfo.content;
+        return turtleLiteral(column.DocumentationInfo.content);
 
     return "N/A"
 }
@@ -56,5 +72,6 @@ export default {
     replaceDandlingComma,
     replaceLastWith,
     fieldName,
+    turtleLiteral,
     fieldDocumentation
 }
