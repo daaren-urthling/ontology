@@ -177,6 +177,8 @@ function addDBT(docName, docURI, dbt, dbtType, tables) {
     var dbtText =
 `${docURI}:${RDF.dbtName(docName, dbt)} a mago:${dbtType} ;
     mago:namespace "${dbt.namespace}" ;
+    mago:title "${dbt.Title?.content ? RDF.turtleLiteral(dbt.Title?.content) : "" }" ;
+    mago:description "" ; 
 `;
 
     dbtText +=
