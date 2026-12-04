@@ -47,7 +47,7 @@ function fieldDocumentation(column) {
     if (column.DocumentationInfo && column.DocumentationInfo.content)
         return turtleLiteral(column.DocumentationInfo.content);
 
-    return "N/A"
+    return ""
 }
 
 function replaceDandlingComma(content) {

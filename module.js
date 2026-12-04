@@ -11,7 +11,7 @@ export default function createModuleOntology(module, workingPath, outputPath) {
     process.chdir(path.join(workingPath, module.name));
     _.assignIn(module, metadata.parseXML('Module.config'));
     if (!metadata.defined(module.localize)) {
-        module.localize = "N/A";
+        module.localize = "";
         warning(`Missing description for module ${module.name} of application ${module.appName}`);
     }
 
@@ -124,7 +124,7 @@ ${getExternalPrefixes(doc)}
 
 ${docURI}:${docName} a mago:Document ;
     mago:namespace "${doc.namespace}" ;
-    mago:description "${doc.localize ? RDF.turtleLiteral(doc.localize) : "N/A" }" ;
+    mago:description "${doc.localize ? RDF.turtleLiteral(doc.localize) : "" }" ;
     mago:hasDBT
         ${docURI}:${RDF.dbtName(docName, doc.DBTMaster)} ,
 `;
